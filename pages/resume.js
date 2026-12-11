@@ -37,15 +37,13 @@ export default function Resume() {
         <Experience title="Personal projects" items={resume.personalExperiences} />
         <section>
           <h2>Education</h2>
-          <article>
-            <h3>{resume.education.universityName}</h3>
-            <span className="mono">{resume.education.universityDate}</span>
-            <p>{resume.education.universityPara}</p>
-          </article>
-          <article>
-            <h3>Bloomtech</h3><span className="mono">December 2018 - December 2019</span>
-            <p>Full Stack Web Development Bootcamp</p>
-          </article>
+          {resume.education.map(({ name, dates, description }) => (
+            <article key={name}>
+              <h3>{name}</h3>
+              <span className="mono">{dates}</span>
+              <p>{description}</p>
+            </article>
+          ))}
         </section>
         <section>
           <h2>Skills</h2>

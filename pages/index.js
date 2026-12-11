@@ -51,7 +51,11 @@ function Lightning() {
     try {
       await window.webln.enable();
       const result = await window.webln.lnurl(data.lud16);
-      setStatus(result?.preimage ? "Payment successful" : "No payment confirmed");
+      // Some wallets return the payment proof directly without an LNURL status.
+      const proof = result?.status == null
+        ? result?.preimage
+        : result.status === "OK" && result.data?.preimage;
+      setStatus(proof ? "Payment successful" : "No payment confirmed");
     } catch {
       setStatus("Payment not confirmed");
     }
