@@ -1,119 +1,45 @@
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/router";
-import { CSSTransition } from "react-transition-group";
-import Button from "../Button";
-import { HiOutlineMenuAlt3 } from "react-icons/hi";
+import { useState } from "react";
+import Link from "next/link";
+import Head from "next/head";
+import Image from "next/image";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import data from "../../data/portfolio.json";
 
-const Header = ({ handleWorkScroll, handleAboutScroll, isBlog }) => {
-  const router = useRouter();
-  const { name, showBlog, showResume } = data;
-  const [isOpen, setIsOpen] = useState(false);
-  const [showHamburger, setShowHamburger] = useState(false);
+const email = data.socials.find(({ title }) => title === "Email").link;
 
-  useEffect(() => {
-    const updateBackgroundSize = () => {
-      const screenWidth = window.innerWidth;
-      if (screenWidth < 750) {
-        setShowHamburger(true);
-      } else {
-        setShowHamburger(false);
-      }
-    };
-
-    window.addEventListener("resize", updateBackgroundSize);
-    updateBackgroundSize();
-
-    return () => window.removeEventListener("resize", updateBackgroundSize);
-  }, []);
+export default function Header({ resume = false }) {
+  const [open, setOpen] = useState(false);
+  const title = [resume && "Résumé", data.fullName, data.name].filter(Boolean).join(" · ");
+  const close = () => setOpen(false);
 
   return (
-    <div className="flex items-center justify-between sticky top-0 z-10 bg-transparent p-4">
-      <h1
-        onClick={() => router.push("/")}
-        className="text-base mob:text-lg tablet:text-xl font-medium cursor-pointer link"
-      >
-        {name}.
-      </h1>
-      <div className={`flex items-center ${showHamburger && "hidden"}`}>
-        {!isBlog ? (
-          <>
-            <Button onClick={handleWorkScroll}>Work</Button>
-            <Button onClick={handleAboutScroll}>About</Button>
-            {showBlog && <Button onClick={() => router.push("/blog")}>Blog</Button>}
-            {showResume && (
-              <Button onClick={() => router.push("/resume")} classes="ml-1">
-                Resume
-              </Button>
-            )}
-            <Button onClick={() => window.open("mailto:austinkelsay@protonmail.com")}>
-              Contact
-            </Button>
-          </>
-        ) : (
-          <>
-            <Button onClick={() => router.push("/")}>Home</Button>
-            {showBlog && <Button onClick={() => router.push("/blog")}>Blog</Button>}
-            {showResume && (
-              <Button onClick={() => router.push("/resume")} classes="ml-1">
-                Resume
-              </Button>
-            )}
-            <Button onClick={() => window.open("mailto:austinkelsay@protonmail.com")}>
-              Contact
-            </Button>
-          </>
-        )}
-      </div>
-      {showHamburger && (
-        <button
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen(!isOpen)}
-          className="p-1"
-        >
-          <HiOutlineMenuAlt3 className="w-8 h-8" />
+    <header id="top" className="masthead" onKeyDown={(event) => {
+      if (event.key === "Escape") close();
+    }}>
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={resume ? data.resume.description : data.intro} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={data.intro} />
+        <link rel="icon" href="/plebdev.svg" />
+      </Head>
+      <div className="wrap bar">
+        <Link href="/" className="brand" onClick={close}>
+          <Image src="/plebdev.svg" width="34" height="34" alt="" />
+          {data.name}
+        </Link>
+        <button className="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+          {open ? <FiX /> : <FiMenu />}
         </button>
-      )}
-      <CSSTransition
-        in={isOpen}
-        timeout={200}
-        classNames="transition"
-        unmountOnExit
-      >
-        <div className="absolute top-20 right-4 bg-slate-800 rounded-md shadow-lg p-4">
-          {!isBlog ? (
-            <>
-              <Button onClick={handleWorkScroll}>Work</Button>
-              <Button onClick={handleAboutScroll}>About</Button>
-              {showBlog && <Button onClick={() => router.push("/blog")}>Blog</Button>}
-              {showResume && (
-                <Button onClick={() => router.push("/resume")} classes="ml-1">
-                  Resume
-                </Button>
-              )}
-              <Button onClick={() => window.open("mailto:austinkelsay@protonmail.com")}>
-                Contact
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button onClick={() => router.push("/")}>Home</Button>
-              {showBlog && <Button onClick={() => router.push("/blog")}>Blog</Button>}
-              {showResume && (
-                <Button onClick={() => router.push("/resume")} classes="ml-1">
-                  Resume
-                </Button>
-              )}
-              <Button onClick={() => window.open("mailto:austinkelsay@protonmail.com")}>
-                Contact
-              </Button>
-            </>
-          )}
-        </div>
-      </CSSTransition>
-    </div>
+        <nav className={open ? "expanded" : ""} id="navigation" onClick={close}>
+          <Link href="/#projects">Projects</Link>
+          <Link href="/#media">Media</Link>
+          <Link href="/#about">About</Link>
+          {data.showResume && <Link href="/resume" aria-current={resume ? "page" : undefined}>Résumé</Link>}
+        </nav>
+        <a className="contact" href={email}>Get in touch <FiArrowUpRight /></a>
+      </div>
+    </header>
   );
-};
-
-export default Header;
+}
