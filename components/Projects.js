@@ -53,12 +53,13 @@ export default function Projects() {
       {all ? <Archive /> : (
         <>
           <div className="cards">
-            {featured.map(({ id, sprite, title, description, url, github }) => (
+            {featured.map(({ id, sprite, title, description, role, url, github }) => (
               <a key={id} className={`project ${sprite}`} href={url || github} target="_blank" rel="noreferrer">
                 <div className="art" aria-hidden="true"><div className="sprite" /></div>
                 <div className="caption">
                   <h3>{title} <FiArrowUpRight /></h3>
                   <p>{description}</p>
+                  <span className="project-role mono">{role}</span>
                 </div>
               </a>
             ))}

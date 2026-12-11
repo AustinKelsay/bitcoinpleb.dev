@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Image from "next/image";
-import { FiArrowUpRight, FiArrowUp, FiArrowDown, FiZap, FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowUp, FiArrowDown, FiZap } from "react-icons/fi";
 import Header from "../components/Header";
 import Socials from "../components/Socials";
 import Projects from "../components/Projects";
@@ -8,6 +8,8 @@ import data from "../data/portfolio.json";
 
 const media = [...data.media].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 const date = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const community = data.projects.find((project) => project.id === "15");
+const intro = data.intro.split(/(PlebDevs)/);
 const email = data.socials.find((social) => social.title === "Email").link;
 
 function Media() {
@@ -25,9 +27,9 @@ function Media() {
           <summary>
             <time dateTime={createdAt} className="mono">{date.format(new Date(createdAt))}</time>
             <span>{title}</span>
+            <span className="story-role mono">{role}</span>
           </summary>
           <div>
-            <span className="role">{role}</span>
             <p>{description}</p>
             <a className="accent" href={url} target="_blank" rel="noreferrer">Open feature <FiArrowUpRight /></a>
           </div>
@@ -76,35 +78,36 @@ export default function Home() {
       <Header />
       <main className="wrap">
         <section className="hero" aria-labelledby="intro">
-          <div className="landscape">
-            <Image priority src="/images/workstation.webp" width={1536} height={1024} alt="" />
-          </div>
           <div className="intro">
-            <div className="eyebrow mono">{data.role}</div>
+            <div className="eyebrow mono">
+              {data.role}
+              <span>Austin, TX</span>
+            </div>
             <h1 id="intro">{data.fullName}<span>.</span></h1>
-            <p>{data.intro}</p>
+            <p>
+              {intro.map((part, index) => part === "PlebDevs" && community?.url
+                ? <a key={index} href={community.url} target="_blank" rel="noreferrer">{part}</a>
+                : part)}
+            </p>
             <Socials />
+          </div>
+          <div className="portrait">
+            <Image priority src="/images/austin-portrait.jpg" alt={data.fullName} width={900} height={900} />
           </div>
         </section>
         <Projects />
         <Media />
-        <section id="about">
-          <div className="section-heading"><h2>About me</h2></div>
-          <div className="bio">
-            <div>
-              <Image src="/images/austin-portrait.jpg" alt={data.fullName} width={190} height={190} />
-              <span className="mono"><FiMapPin /> Austin, TX</span>
-            </div>
-            <div>
-              {data.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <details className="skills">
-                <summary>Skills & experience</summary>
-                {data.services.map(({ id, title, description }) => (
-                  <div key={id}><h3>{title}</h3><p>{description}</p></div>
-                ))}
-              </details>
-              <a className="accent" href={email}>{email.slice(7)} <FiArrowUpRight /></a>
-            </div>
+        <section id="about" className="bio">
+          <h2>About me</h2>
+          <div>
+            {data.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <details className="skills">
+              <summary>Skills & experience</summary>
+              {data.services.map(({ id, title, description }) => (
+                <div key={id}><h3>{title}</h3><p>{description}</p></div>
+              ))}
+            </details>
+            <a className="accent" href={email}>{email.slice(7)} <FiArrowUpRight /></a>
           </div>
         </section>
       </main>
