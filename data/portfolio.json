@@ -1,9 +1,13 @@
 {
-  "name": "Plebdev",
-  "headerTaglineOne": "Hi I'm Austin",
-  "headerTaglineTwo": "the bitcoinplebdev.",
-  "headerTaglineThree": "developer / educator / hacker / flounder",
-  "headerTaglineFour": "BASED in Austin, TX.",
+  "name": "PlebDev",
+  "fullName": "Austin Kelsay",
+  "role": "Developer & educator",
+  "intro": "I build tools for local and encrypted AI. At PlebDevs, I teach people to run their own models and keep their data private.",
+  "about": [
+    "I’m a developer and educator in Austin, Texas. My favorite question about a new model is whether I can run it on the computer sitting on my desk.",
+    "Bitcoin got me into programming. I moved to Austin, started PlebDevs at PlebLab, and taught people to build Lightning wallets. I also co-created FROSTR to help people recover their Nostr keys. That work in cryptography still shapes how I think about privacy.",
+    "Today I work on sovereign AI. I co-founded Finite Computer, teach activists and human rights defenders at Agent Camp, and organize Sovereign AI Club in Austin."
+  ],
   "lud16": "austin@bitcoinpleb.dev",
   "showCursor": false,
   "showBlog": false,
@@ -15,19 +19,19 @@
       "link": "https://github.com/austinkelsay"
     },
     {
-      "id": "2",
-      "title": "LinkedIn",
-      "link": "https://www.linkedin.com/in/austinkelsay"
-    },
-    {
       "id": "3",
-      "title": "Twitter",
-      "link": "https://twitter.com/bitcoinplebdev"
+      "title": "X",
+      "link": "https://x.com/bitcoinplebdev"
     },
     {
       "id": "4",
       "title": "Nostr",
       "link": "https://nostr.com/npub1s9etjgzjglwlaxdhsveq0qksxyh6xpdpn8ajh69ruetrug957r3qpklxzl"
+    },
+    {
+      "id": "2",
+      "title": "LinkedIn",
+      "link": "https://www.linkedin.com/in/austinkelsay"
     },
     {
       "id": "5",
@@ -48,12 +52,12 @@
     },
     {
       "id": "2",
-      "title": "Frostr",
+      "title": "FROSTR",
       "role": "Co-Creator / Developer",
-      "description": "Solving Nostr's key management problem. Frostr provides password reset and key recovery functionality for Nostr utilizing the powers of FROST - making the protocol far more secure, accessible, and user-friendly.",
+      "description": "A way to split control of a Nostr key across devices using FROST threshold signatures. I co-created FROSTR to make key recovery possible without a central custodian.",
       "imageSrc": "/images/frostr-logo.png",
       "url": "https://frostr.org",
-      "github": "https://github.com/frostr-app/frostr",
+      "github": "https://github.com/FROSTR-ORG",
       "createdAt": "2024-10-21"
     },
     {
@@ -156,7 +160,7 @@
     },
     {
       "id": "13",
-      "title": "Plebdevs Course 2 - Building a Lightning Wallet Backend",
+      "title": "PlebDevs Course 2 - Building a Lightning Wallet Backend",
       "role": "Designer / Developer / Creator",
       "description": "Learn backend development from scratch and build a simple Lightning wallet backend with a server, API, database, and Lightning node using Node.js.",
       "imageSrc": "/images/course-2.png",
@@ -166,7 +170,7 @@
     },
     {
       "id": "14",
-      "title": "Plebdevs Course 1 - Building a Lightning Wallet Frontend",
+      "title": "PlebDevs Course 1 - Building a Lightning Wallet Frontend",
       "role": "Designer / Developer / Creator",
       "description": "Write your first code and learn frontend development from scratch to build a simple Lightning wallet using HTML/CSS, JavaScript, and React.",
       "imageSrc": "/images/course-1.png",
@@ -176,11 +180,11 @@
     },
     {
       "id": "15",
-      "title": "Plebdevs Community",
+      "title": "PlebDevs Community",
       "role": "Founder / Organizer",
-      "description": "PlebDevs is a Bitcoin/Lightning App developer community focused on education, collaboration, and building hard skills.",
+      "description": "I started PlebDevs to teach people to code by building real apps. We cover local AI, privacy, Bitcoin, Lightning, and Nostr.",
       "imageSrc": "/images/plebdevs.png",
-      "url": "https://plebdevs.com/",
+      "url": "https://github.com/pleb-devs",
       "github": "https://github.com/pleb-devs",
       "createdAt": "2023-01-01"
     },
@@ -348,7 +352,7 @@
       "role": "Creator / Lead Developer",
       "description": "Local-first GTD desktop app built with Tauri, React, and Rust. Private by default, with encrypted Git sync and backups for cross-device workflows when you want them.",
       "imageSrc": "/images/gtdspace-home.png",
-      "url": "https://github.com/AustinKelsay/gtdspace/releases/tag/v2.0.4",
+      "url": "https://github.com/AustinKelsay/gtdspace/releases/latest",
       "github": "https://github.com/AustinKelsay/gtdspace",
       "createdAt": "2026-03-23"
     },
@@ -358,7 +362,7 @@
       "role": "Creator / Lead Developer",
       "description": "Local-first AI dictation app for private, low-latency voice to text. Built with Tauri, Rust, and local Whisper models for desktop and mobile workflows.",
       "imageSrc": "/images/dicktaint-home.png",
-      "url": "https://github.com/AustinKelsay/dicktaint/releases/tag/v0.2.0",
+      "url": "https://github.com/AustinKelsay/dicktaint/releases/latest",
       "github": "https://github.com/AustinKelsay/dicktaint",
       "createdAt": "2026-03-21"
     },
@@ -366,9 +370,9 @@
       "id": "34",
       "title": "PlebDevs.com",
       "role": "Founder / Lead Developer",
-      "description": "The new PlebDevs platform: a one-of-a-kind Bitcoin developer education, content, and community hub built on Nostr and fully Lightning integrated. This is the upgraded version of the original platform, built as an instance of pleb.school.",
+      "description": "Our open-source home for courses, workshops, and guides. Built on pleb.school with Nostr accounts and Lightning payments.",
       "imageSrc": "/images/plebdevs-home.png",
-      "url": "https://www.plebdevs.com/",
+      "url": "https://github.com/pleb-devs/plebdevs-platform",
       "createdAt": "2025-01-03"
     },
     {
@@ -385,9 +389,9 @@
       "id": "36",
       "title": "PlebDevs Adversarial AI Course",
       "role": "Creator / Instructor",
-      "description": "New PlebDevs course focused on understanding, using, and stress-testing AI from an adversarial developer perspective so builders can go beyond black-box tooling.",
+      "description": "I teach developers to run models locally, test coding agents, and work out where private code and prompts might leave their machines.",
       "imageSrc": "https://plebdevs-bucket.nyc3.cdn.digitaloceanspaces.com/images/plebdevs-ai/plebdevs-ai-course-thumbnail.png",
-      "url": "https://www.plebdevs.com/courses/e5aeb540-d9b3-428b-9e1b-107db7619250",
+      "url": "https://github.com/pleb-devs/ai-dev-program",
       "createdAt": "2026-03-02"
     },
     {
@@ -404,28 +408,30 @@
       "id": "38",
       "title": "Agent Camp",
       "role": "Program Lead / Instructor",
-      "description": "AI program coming out of HRF's AI for Individual Rights initiative. I help run hands-on workshops and trainings where activists, human rights defenders, and organizations learn to deploy open-source AI agents, automate workflows, and expand their capabilities.",
+      "description": "Hands-on workshops where activists and human rights defenders learn to run open-source AI agents.",
       "imageSrc": "/images/agent-camp.png",
-      "url": "https://hrf.org/program/ai-for-individual-rights/#:~:text=Program%20Initiatives&text=Agent%20Camp",
-      "createdAt": "2026-06-15"
+      "url": "https://hrf.org/program/ai-for-individual-rights/",
+      "createdAt": "2026-06-15",
+      "sprite": "campfire"
     },
     {
       "id": "39",
       "title": "Finite Computer",
       "role": "Co-Founder",
-      "description": "Finite Computer is the company I co-founded to host Agent Camp and build the product around practical, human-centered AI agents and workflows.",
+      "description": "I co-founded Finite to help people use AI agents on a computer of their own.",
       "imageSrc": "/images/finite-computer.png",
       "url": "https://finite.computer/",
-      "createdAt": "2026-06-15"
+      "createdAt": "2026-06-15",
+      "sprite": "computer"
     },
     {
       "id": "40",
-      "title": "Austin AI Club",
+      "title": "Sovereign AI Club",
       "role": "Founder / Organizer",
-      "description": "AI meetup I run in Austin for builders, researchers, and hackers to share demos, discuss practical AI work, and keep a durable topic registry of links, notes, and showcases.",
+      "description": "I host a meetup in Austin for people running their own AI. We swap hardware notes, demo projects, and publish the links and talks from each session.",
       "imageSrc": "/images/austin-ai-club.png",
-      "url": "https://www.austinai.club/",
-      "github": "https://github.com/AustinKelsay/austin-ai-meetup-list",
+      "url": "https://sovereignai.club/",
+      "github": "https://github.com/AustinKelsay/sovereign-ai-club",
       "createdAt": "2026-04-23"
     },
     {
@@ -437,6 +443,15 @@
       "url": "https://plebdev-bench-dashboard.vercel.app/#/leaderboard",
       "github": "https://github.com/AustinKelsay/plebdev-bench",
       "createdAt": "2026-04-10"
+    },
+    {
+      "id": "42",
+      "title": "DISTILL",
+      "role": "Creator / Developer",
+      "description": "A private, searchable archive of your AI agent sessions that lives on your machine.",
+      "github": "https://github.com/AustinKelsay/distill",
+      "createdAt": "2026-03-25",
+      "sprite": "flask"
     }
   ],
   "media": [
@@ -624,39 +639,38 @@
   "services": [
     {
       "id": "1",
-      "title": "Full Stack Development",
-      "description": "Frontend to backend, mobile to web—I ship production code. React, Next.js, Node.js, TypeScript, React Native. Startup MVPs, enterprise systems, everything in between."
+      "title": "Local AI",
+      "description": "I run open models on my own hardware and benchmark them on coding tasks with PlebDevBench."
     },
     {
       "id": "2",
-      "title": "Bitcoin & Lightning",
-      "description": "4+ years deep in the Bitcoin stack. Lightning wallets, payment APIs, node infrastructure—I've built across products, open-source projects, developer tools, and enterprise implementation work."
+      "title": "Encrypted AI & privacy",
+      "description": "I explore encrypted inference and build local tools for dictation, search, and private data storage."
     },
     {
       "id": "3",
-      "title": "Nostr Development",
-      "description": "In the Nostr ecosystem since the early days. Shipped clients, platforms, and libraries like snstr. Zaps, NWC, NIP-46, remote signing—I know the protocol inside and out."
+      "title": "Cryptography & Nostr",
+      "description": "I work on threshold signatures, key recovery, and remote signing with FROSTR and Igloo."
     },
     {
       "id": "4",
-      "title": "Protocol & Cryptography",
-      "description": "Co-created Frostr—FROST threshold signatures for Nostr key recovery. I enjoy the deep end: cryptographic primitives, distributed systems, protocol-level engineering."
+      "title": "Bitcoin & Lightning",
+      "description": "I’ve built wallets, payment APIs, and tools for people running their own nodes."
     },
     {
       "id": "5",
-      "title": "Developer Education",
-      "description": "3+ years teaching devs to build on Bitcoin, Lightning, and Nostr. 1,000+ paid students, dozens of conference workshops, daily community support through Plebdevs. I make hard tech click."
+      "title": "Developer education",
+      "description": "I teach through PlebDevs and Agent Camp, from a first line of JavaScript to a first local AI agent."
     },
     {
       "id": "6",
-      "title": "AI Agents & Applied AI Education",
-      "description": "Building Finite Computer and helping run HRF's Agent Camp. I teach practical, privacy-aware AI workflows for activists, human rights defenders, and organizations, and build tools that make open-source agents useful for real-world work."
+      "title": "Full-stack development",
+      "description": "I build desktop, mobile, and web apps with Rust, Tauri, TypeScript, React, and Node.js."
     }
   ],
-  "aboutpara": "<p class='mb-4'>I started my programming journey <span class='font-semibold'>self-taught</span>, driven by a passion and curiosity for <span class='font-semibold'>Bitcoin</span> and a desire to build applications that leverage the technology.</p><p class='mb-4'>I joined Lambda School (now Bloomtech) Full Stack Developer Bootcamp in 2018. After graduating, I stayed on as a Team Lead, guiding students through the full curriculum. That's when I discovered my <span class='font-semibold'>love for teaching and developer education</span>.</p><p class='mb-4'>I moved to <span class='font-semibold'>Austin, TX</span> to accelerate my journey into Bitcoin development. I joined PlebLab, where I launched <span class='font-semibold'>Plebdevs</span>—a Bitcoin app developer education platform.</p><p class='mb-4'>Today, my work is centered on <span class='font-semibold'>Finite Computer</span> and <span class='font-semibold'>Agent Camp</span>, the AI program coming out of HRF's AI for Individual Rights initiative. I help run workshops and trainings for activists, human rights defenders, and organizations while building the product around practical, open-source AI agents.</p><p class='font-medium italic'>I'm passionate about building and teaching useful tools at the edge of Bitcoin, Nostr, and AI.</p>",
   "resume": {
     "tagline": "👋 I'm a Software Engineer",
-    "description": "I started my programming journey self-taught, driven by a passion and curiosity for Bitcoin and a desire to build applications that leverage the technology. I joined Lambda School (now Bloomtech) Full Stack Developer Bootcamp in 2018. After graduating, I stayed on as a Team Lead, guiding students through the full curriculum. That's when I discovered my love for teaching and developer education. I moved to Austin, TX to accelerate my journey into Bitcoin development. I joined PlebLab, where I launched Plebdevs—a Bitcoin app developer education platform. Throughout my career, I've worked for multiple companies and startups as a developer, spanning traditional web development, backend APIs, mobile apps, Bitcoin/Lightning/Nostr, and AI. Today I am focused on Finite Computer and Agent Camp, building practical AI tools and teaching open-source agent workflows for activists, human rights defenders, organizations, and freedom tech builders.",
+    "description": "I’m a software engineer and educator focused on local models, encrypted inference, and sovereign AI. I co-founded Finite Computer, lead workshops at Agent Camp, and teach developers through PlebDevs. My background is in privacy tools, applied cryptography, Nostr, and Bitcoin.",
     "careerExperiences": [
       {
         "id": "5",
@@ -706,8 +720,8 @@
         "id": "2",
         "dates": "January 2023 - Present",
         "type": "Founder",
-        "position": "Plebdevs",
-        "bullets": "Launched the Plebdevs platform (plebdevs.com) in 2024, a Nostr-based content and community hub with Lightning integration. Founded Plebdevs as a Bitcoin/Lightning developer community focused on education, collaboration, and building hard skills. Created two beginner developer courses with 1,000+ paid students. Developed and published dozens of beginner technical workshops on YouTube and Twitch. Manage the Plebdevs community and content across Discord, Twitch, YouTube, and Nostr. Work with students 1:1 to help them reach technical and career goals. Created and presented workshops at TABconf, Bitcoin++, BitBlockBoom, and beyond."
+        "position": "PlebDevs",
+        "bullets": "Launched the PlebDevs platform in 2024, a Nostr-based content and community hub with Lightning integration. Founded PlebDevs as a Bitcoin/Lightning developer community focused on education, collaboration, and building hard skills. Created two beginner developer courses with 1,000+ paid students. Developed and published dozens of beginner technical workshops on YouTube and Twitch. Manage the PlebDevs community and content across Discord, Twitch, YouTube, and Nostr. Work with students 1:1 to help them reach technical and career goals. Created and presented workshops at TABconf, Bitcoin++, BitBlockBoom, and beyond. Created the Adversarial AI course on local models and privacy for developers."
       }
     ],
     "education": {
@@ -754,5 +768,15 @@
       "AI Agents",
       "LLM Tooling"
     ]
-  }
+  },
+  "featuredProjects": [
+    "39",
+    "42",
+    "38"
+  ],
+  "communityProjects": [
+    "36",
+    "40",
+    "2"
+  ]
 }
